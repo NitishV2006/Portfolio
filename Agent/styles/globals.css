@@ -1,0 +1,469 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers:wght@400&family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #1a1a2e;
+  --card-foreground: #ffffff;
+  --popover: #1a1a2e;
+  --popover-foreground: #ffffff;
+  --primary: #dc143c;
+  --primary-foreground: #ffffff;
+  --secondary: #1976d2;
+  --secondary-foreground: #ffffff;
+  --muted: #16213e;
+  --muted-foreground: #a8b2d1;
+  --accent: #ffd700;
+  --accent-foreground: #0a0a0a;
+  --destructive: #ff4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(220, 20, 60, 0.2);
+  --input: rgba(25, 118, 210, 0.1);
+  --input-background: rgba(25, 118, 210, 0.05);
+  --switch-background: #404040;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: rgba(255, 215, 0, 0.5);
+  --chart-1: #dc143c;
+  --chart-2: #1976d2;
+  --chart-3: #ffd700;
+  --chart-4: #ff6b35;
+  --chart-5: #4caf50;
+  --radius: 0.5rem;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #dc143c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1a1a2e;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(220, 20, 60, 0.2);
+  --sidebar-ring: rgba(255, 215, 0, 0.5);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: var(--font-size);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Rajdhani', sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+    background-attachment: fixed;
+  }
+
+  .font-heading {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+  }
+
+  .font-comic {
+    font-family: 'Bangers', cursive;
+  }
+
+  .font-body {
+    font-family: 'Rajdhani', sans-serif;
+  }
+}
+
+/**
+ * Base typography with superhero styling
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: 800;
+      line-height: 1.2;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      line-height: 1.3;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      line-height: 1.3;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: 600;
+      line-height: 1.4;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: 400;
+      line-height: 1.6;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: 500;
+      line-height: 1.5;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: 600;
+      line-height: 1.5;
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: 400;
+      line-height: 1.5;
+      font-family: 'Rajdhani', sans-serif;
+    }
+  }
+}
+
+/* Marvel Hero Background */
+.hero-marvel {
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(220, 20, 60, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(25, 118, 210, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+
+
+
+
+/* Energy Effects */
+.energy-glow {
+  position: relative;
+}
+
+.energy-glow::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #dc143c, #1976d2, #ffd700, #dc143c);
+  border-radius: inherit;
+  z-index: -1;
+  animation: energyPulse 2s linear infinite;
+  filter: blur(4px);
+}
+
+@keyframes energyPulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+/* Comic Book Panels */
+.comic-panel {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 3px solid #dc143c;
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.comic-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  animation: comicShine 3s ease-in-out infinite;
+}
+
+@keyframes comicShine {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+/* Superhero Hexagon Shapes */
+.hexagon {
+  width: 100px;
+  height: 57.74px;
+  background: linear-gradient(135deg, #dc143c, #1976d2);
+  margin: 28.87px 0;
+  position: relative;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.hexagon::before,
+.hexagon::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  border-left: 50px solid transparent;
+  border-right: 50px solid transparent;
+}
+
+
+
+/* Marvel Timeline */
+.marvel-timeline {
+  position: relative;
+}
+
+.marvel-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: linear-gradient(180deg, 
+    #dc143c 0%, 
+    #ffd700 25%,
+    #1976d2 50%, 
+    #ffd700 75%,
+    #dc143c 100%
+  );
+  transform: translateX(-50%);
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  animation: timelineGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes timelineGlow {
+  from { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+  to { box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
+}
+
+@media (max-width: 768px) {
+  .marvel-timeline::before {
+    left: 20px;
+  }
+}
+
+/* Hero Button Effects */
+.hero-btn {
+  position: relative;
+  background: linear-gradient(135deg, #dc143c, #b71c1c);
+  border: 2px solid #ffd700;
+  color: white;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(220, 20, 60, 0.4);
+}
+
+.hero-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.hero-btn:hover::before {
+  left: 100%;
+}
+
+/* Hero Status Badge */
+.hero-status-badge {
+  animation: statusPulse 3s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+@keyframes statusPulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+    transform: scale(1.02);
+  }
+}
+
+/* Section Backgrounds */
+.section-marvel-red {
+  background: 
+    radial-gradient(circle at 30% 20%, rgba(220, 20, 60, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+}
+
+.section-marvel-blue {
+  background: 
+    radial-gradient(circle at 70% 80%, rgba(25, 118, 210, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, #1a1a2e 0%, #0a0a0a 100%);
+}
+
+/* Comic Book Speech Bubble */
+.speech-bubble {
+  position: relative;
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #0a0a0a;
+  border-radius: 20px;
+  padding: 20px;
+  font-family: 'Bangers', cursive;
+  border: 3px solid #dc143c;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border: 15px solid transparent;
+  border-top-color: #ffd700;
+  border-bottom: 0;
+  margin-left: -15px;
+}
+
+/* Power Level Indicator */
+.power-level {
+  background: linear-gradient(to right, #dc143c, #ffd700);
+  height: 8px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.power-level::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: powerScan 2s linear infinite;
+}
+
+@keyframes powerScan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Scroll Indicator */
+.marvel-scroll {
+  animation: marvelBounce 2s infinite;
+  color: #ffd700;
+  filter: drop-shadow(0 0 10px #ffd700);
+}
+
+@keyframes marvelBounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -15px, 0);
+  }
+  70% {
+    transform: translate3d(0, -8px, 0);
+  }
+  90% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+/* Holographic Effect */
+.hologram {
+  background: linear-gradient(45deg, rgba(25, 118, 210, 0.1), rgba(220, 20, 60, 0.1));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  position: relative;
+}
+
+.hologram::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 215, 0, 0.1) 2px,
+    rgba(255, 215, 0, 0.1) 4px
+  );
+  animation: holoScan 3s linear infinite;
+}
+
+@keyframes holoScan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
